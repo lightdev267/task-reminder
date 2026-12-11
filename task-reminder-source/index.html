@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Task Reminder — Pengingat Tugas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Task Reminder beranda">
+        <span class="brand-mark">✓</span>
+        <span>Task<span class="brand-light">Reminder</span></span>
+      </a>
+      <div class="top-actions">
+        <span class="today-label" id="todayLabel"></span>
+        <button class="button button-outline" id="enableNotificationsBtn" type="button">
+          <span aria-hidden="true">♧</span> Aktifkan notifikasi
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">RUANG BELAJAR LEBIH TERATUR</p>
+          <h1>Jangan sampai ada tugas<br><span>yang terlewat.</span></h1>
+          <p class="welcome-copy">Catat tugas, atur pengingat, dan pantau deadline dalam satu tempat.</p>
+        </div>
+        <div class="welcome-art" aria-hidden="true">
+          <div class="art-circle"></div>
+          <div class="art-card"><span>✓</span><i></i><i></i><i></i></div>
+          <div class="art-spark">✦</div>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Ringkasan tugas">
+        <article class="stat-card"><span class="stat-icon blue">▤</span><div><p>Total tugas aktif</p><strong id="activeCount">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon green">✓</span><div><p>Tugas selesai</p><strong id="completedCount">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon orange">◷</span><div><p>Segera deadline</p><strong id="soonCount">0</strong></div></article>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel form-panel">
+          <div class="section-heading">
+            <div><p class="eyebrow">MULAI RENCANAKAN</p><h2>Tambah tugas</h2></div>
+            <span class="heading-icon">＋</span>
+          </div>
+          <form id="taskForm">
+            <label for="taskTitle">Nama tugas <span class="required">*</span></label>
+            <input id="taskTitle" name="title" type="text" maxlength="100" placeholder="Contoh: Mengerjakan latihan matematika" required>
+
+            <label for="taskDescription">Deskripsi <span class="optional">(opsional)</span></label>
+            <textarea id="taskDescription" name="description" rows="3" maxlength="500" placeholder="Catatan, materi, atau hal yang perlu disiapkan..."></textarea>
+
+            <label for="taskDeadline">Deadline <span class="required">*</span></label>
+            <input id="taskDeadline" name="deadline" type="datetime-local" required>
+
+            <div class="reminder-heading">
+              <div><label>Jadwal pengingat</label><p class="field-help">Tambahkan satu atau beberapa waktu pengingat.</p></div>
+              <button class="text-button" id="addReminderBtn" type="button">＋ Tambah waktu</button>
+            </div>
+            <div id="reminderRows" class="reminder-rows"></div>
+            <p class="field-help reminder-note">Setiap jadwal dapat diulang sesuai frekuensi dan interval yang dipilih.</p>
+
+            <div class="form-actions">
+              <button class="button button-primary button-full" type="submit">＋ Simpan tugas</button>
+            </div>
+            <p class="form-message" id="formMessage" role="status"></p>
+          </form>
+        </section>
+
+        <section class="tasks-section">
+          <div class="tasks-header">
+            <div><p class="eyebrow">DAFTAR PEKERJAAN</p><h2>Daftar tugas</h2></div>
+            <div class="tabs" role="tablist" aria-label="Filter tugas">
+              <button class="tab active" data-tab="active" role="tab" aria-selected="true">Aktif</button>
+              <button class="tab" data-tab="completed" role="tab" aria-selected="false">Selesai</button>
+            </div>
+          </div>
+          <div class="task-list" id="taskList" aria-live="polite"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer><span>Task Reminder</span><span>Atur waktu, selesaikan satu per satu.</span></footer>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="assertive"></div>
+  <div class="modal-backdrop hidden" id="notificationModal" role="dialog" aria-modal="true" aria-labelledby="notificationTitle">
+    <div class="modal">
+      <div class="modal-icon">♧</div>
+      <h2 id="notificationTitle">Aktifkan notifikasi?</h2>
+      <p>Izinkan browser menampilkan pemberitahuan saat jadwal pengingat atau deadline tiba. Pastikan suara perangkat juga aktif jika ingin mendengar alarm.</p>
+      <div class="modal-actions">
+        <button class="button button-outline" id="laterNotificationBtn" type="button">Nanti</button>
+        <button class="button button-primary" id="grantNotificationBtn" type="button">Izinkan notifikasi</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
